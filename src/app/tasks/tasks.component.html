@@ -1,0 +1,100 @@
+<div class="row" style="padding-top: 20px;">
+    <div class="col-6">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">New Task</button>
+    </div>
+    <div class="col-6" style="text-align: right;">
+        <div class="container">
+
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Filtrar por
+                    </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" (click)="filterStatus('all')">All</a></li>
+                    <li><a class="dropdown-item" (click)="filterStatus('Pending')">Pending</a></li>
+                    <li><a class="dropdown-item" (click)="filterStatus('InProgress')">In progress</a></li>
+                    <li><a class="dropdown-item" (click)="filterStatus('Done')">Done</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="padding-top: 20px;">
+    <div class="col">
+        <div class="container">
+            <div class="list-group">
+
+                <a href="#" class="list-group-item list-group-item-action" *ngFor="let task of tasks">
+                    <div class="ms-2 me-auto">
+                        <div class="fw-bold">{{task.Title}}</div>
+                    </div>
+                    <span class="badge text-bg-primary rounded-pill">{{task.Status}}</span></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Task</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form [formGroup]="form" (ngSubmit)="submitForm()" class="modal-body container mt-3">
+
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" formControlName="title" [ngClass]="{ 'is-invalid': form.get('title')?.touched && form.get('title')?.invalid }">
+                    <div class="invalid-feedback">
+                        title is requeried
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" rows="3" formControlName="description" [ngClass]="{ 'is-invalid': form.get('description')?.touched && form.get('description')?.invalid }"></textarea>
+                    <div class="invalid-feedback">
+                        Description is requeried
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" formControlName="status" [ngClass]="{ 'is-invalid': form.get('status')?.touched && form.get('status')?.invalid }">
+                  <option value="">Select...</option>
+                  <option *ngFor="let s of statuses" [value]="s.value">
+                    {{ s.label }}
+                  </option>
+                </select>
+                    <div class="invalid-feedback">
+                        status is requeried
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">User</label>
+                    <select class="form-select" formControlName="userId" [ngClass]="{ 'is-invalid': form.get('userId')?.touched && form.get('userId')?.invalid }">
+                  <option value="">Select...</option>
+                  <option *ngFor="let u of users" [value]="u.id">
+                    {{ u.name }}
+                  </option>
+                </select>
+                    <div class="invalid-feedback">
+                        User is requeried
+                    </div>
+                </div>
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- <app-modal-tasks></app-modal-tasks> -->
